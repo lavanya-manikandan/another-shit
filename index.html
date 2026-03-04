@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Gommtha</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #0f0f0f;
+  --cream: #EAE3D9;
+  --beige: #CFC3B4;
+  --grey: #9A948C;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--bg);
+  color: var(--cream);
+  font-family: 'Inter', sans-serif;
+  overflow-x: hidden;
+}
+
+h1, h2 {
+  font-family: 'Playfair Display', serif;
+}
+
+.hero {
+  height: 80vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  text-align: center;
+}
+
+.hero h1 {
+  font-size: 4rem;
+  letter-spacing: 2px;
+}
+
+.hero p {
+  color: var(--grey);
+  font-size: 1rem;
+  max-width: 400px;
+}
+
+.cards-wrapper {
+  position: relative;
+  height: 400px;
+  margin-top: -100px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.card {
+  position: absolute;
+  width: 300px;
+  height: 200px;
+  background: #181818;
+  border-radius: 20px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+  cursor: pointer;
+  transition: transform 0.4s ease-in-out, box-shadow 0.4s ease-in-out;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  padding: 20px;
+}
+
+.card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.2rem;
+}
+
+.card:nth-child(1) { transform: rotate(-6deg) translateX(-80px); z-index: 1; }
+.card:nth-child(2) { transform: rotate(3deg); z-index: 2; }
+.card:nth-child(3) { transform: rotate(6deg) translateX(80px); z-index: 1; }
+
+.card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 25px 60px rgba(0,0,0,0.7);
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.7);
+  backdrop-filter: blur(6px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+
+.overlay.active {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  width: 600px;
+  max-width: 90%;
+  background: #151515;
+  border-radius: 20px;
+  padding: 40px;
+  transform: translate(-50%, -50%) scale(0.8);
+  opacity: 0;
+  box-shadow: 0 30px 80px rgba(0,0,0,0.8);
+  transition: all 0.5s ease-in-out;
+}
+
+.modal.active {
+  transform: translate(-50%, -50%) scale(1);
+  opacity: 1;
+}
+
+.modal h2 {
+  margin-bottom: 15px;
+}
+
+.modal p {
+  color: var(--grey);
+  line-height: 1.6;
+}
+
+.close-btn {
+  position: absolute;
+  top: 20px;
+  right: 25px;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: var(--grey);
+}
+
+footer {
+  margin-top: 150px;
+  padding: 40px;
+  text-align: center;
+  color: var(--grey);
+  border-top: 1px solid #222;
+}
+</style>
+</head>
+
+<body>
+
+<section class="hero">
+  <h1>Gommtha</h1>
+  <p>A quiet expression of space, warmth, and modern Indian aesthetics.</p>
+</section>
+
+<section class="cards-wrapper">
+  <div class="card" data-title="Interior One" data-desc="An editorial inspired luxury layout rooted in warm textures and calm structure.">
+    <h3>Interior One</h3>
+  </div>
+
+  <div class="card" data-title="Interior Two" data-desc="Muted tones, handcrafted details, and subtle shadow layering.">
+    <h3>Interior Two</h3>
+  </div>
+
+  <div class="card" data-title="Interior Three" data-desc="Where modern minimalism meets traditional Indian spatial rhythm.">
+    <h3>Interior Three</h3>
+  </div>
+</section>
+
+<div class="overlay"></div>
+
+<div class="modal">
+  <span class="close-btn">&times;</span>
+  <h2></h2>
+  <p></p>
+</div>
+
+<footer>
+  © 2026 Gommtha — All Rights Reserved
+</footer>
+
+<script>
+const cards = document.querySelectorAll(".card");
+const overlay = document.querySelector(".overlay");
+const modal = document.querySelector(".modal");
+const modalTitle = modal.querySelector("h2");
+const modalDesc = modal.querySelector("p");
+const closeBtn = document.querySelector(".close-btn");
+
+cards.forEach(card => {
+  card.addEventListener("click", () => {
+    modalTitle.textContent = card.dataset.title;
+    modalDesc.textContent = card.dataset.desc;
+
+    overlay.classList.add("active");
+    modal.classList.add("active");
+  });
+});
+
+closeBtn.addEventListener("click", closeModal);
+overlay.addEventListener("click", closeModal);
+
+function closeModal() {
+  overlay.classList.remove("active");
+  modal.classList.remove("active");
+}
+</script>
+
+</body>
+</html>
